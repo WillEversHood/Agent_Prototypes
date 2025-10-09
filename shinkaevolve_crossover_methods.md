@@ -1,0 +1,11 @@
+## Crossover as a Mutation
+
+In ShinkaEvolve there are 3 kinds of mutations that are applied to a selected parent based on paramterizations by the user via a list of selected mutation types and a corresponding list of probabilities for each mutation type. The type that concerns this explanation is the crossover. In the crossover the parent node and an archive node are combined via an LLM. The archive is sampled randomly and the best k solutions are used for crossover mutations.
+
+## Crossover as an 'Island Interaction'
+
+ShinkaEvolve depends on 'Island' subpopulations to increase the variation and breadth of is't exploration of a search space. What this actually means is that given k islands, there are k population groups that will be evolved independently from each other. 'Migration' can occur; every n generations a member can migrate between the islands. I believe the sampling for this migration is the same as the crossover mutation, but it is not explicitly discussed. Notably, the best performing sample in an island's population is not allowed to migrate. By migrate the authors mean that the node will become apart of the new island and leave its old island.
+
+## Analysis
+
+Crossover is integral to ShinkaEvolve's strategy. It is integral among many other pieces of a system that is designed to effectively explore independently several promising strategies. That said as with everything in ShinkaEvolve almost all aspects of the system are controlled by parameters. Thus the user could mandate that crossover mutations would be the only mutation applied and node migration would occure every generation, or mutation could never occur, and no nodes could migrate ever. If we set parameters such that there is a large number of crossovers and migrations it will increase the speed at which ShinkaEvolve converges to a single strategy by homogenizing the islands by constant introduction of every other current strategy. If there are few crossovers and mutations then each island will evolve completely independently without any sharing or learning. The principle of design is that ShinkaEvolve is highly configurable to adapt to each individual problem or situation it may face.
