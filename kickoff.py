@@ -12,7 +12,7 @@ from solver import Solver
 
 def run_task(main_task: str):
     planner = Planner()
-    solver = Solver()
+    
     verifier = Evaluator()
 
     print(f"🔹 Main task: {main_task}\n")
@@ -25,7 +25,7 @@ def run_task(main_task: str):
     # Step 2: Solve + Verify
     for i, subtask in enumerate(subtasks, 1):
         print(f"➡️ Solving subtask {i}: {subtask}")
-        result = solver.solve(subtask)
+        result = Solver(subtask, 'power_law_high').main()
         #print(f"   🧩 Result: {result}")
 
         verification = verifier.verify(subtask, result)
